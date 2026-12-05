@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-04
+
+### Added
+
+- Shared Material 3 baseline, reference, component, color, typography, elevation,
+  spacing, shape, state, and motion token stylesheets.
+- A Material 3 token reference documenting the palette, system, component, and
+  semantic role model used across the extension.
+- Source palette data and expanded browser/unit coverage for token integration,
+  shadows, rounded surfaces, interaction states, and responsive UI resources.
+
+### Changed
+
+- Unified the popup, options, footer, controls, and theme palettes around the
+  shared Material 3 token system.
+- Applied tokenized typography, spacing, shapes, elevation, motion, state layers,
+  focus outlines, and reduced-motion behavior across the interfaces.
+- Updated shared interaction styles and release package resources for the refined
+  Material 3 presentation.
+
 ## [0.3.1] - 2026-11-26
 
 ### Added
