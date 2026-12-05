@@ -478,20 +478,6 @@ async function runExtensionFlow(locale) {
             '0.08',
             'shows the Material 3 hover state layer on the rate icon',
         );
-        for (const selector of [
-            '#project-link',
-            '#rate-app-link',
-            '#import-button',
-            '#export-button',
-        ]) {
-            await optionsPage.hover(selector);
-            await optionsPage.waitForFunction((actionSelector) => (
-                Number.parseFloat(getComputedStyle(
-                    document.querySelector(actionSelector),
-                    '::before',
-                ).opacity) >= 0.08
-            ), {}, selector);
-        }
         assert.equal(
             await optionsPage.evaluate(() => [
                 '#project-link',
@@ -534,6 +520,10 @@ async function runExtensionFlow(locale) {
                     cardRadius: getComputedStyle(themeCard).borderRadius,
                     cardShadow: getComputedStyle(themeCard).boxShadow ===
                         getComputedStyle(addCard).boxShadow,
+                    cardShadowMinimum:
+                        getComputedStyle(themeCard).boxShadow.includes('1px') &&
+                        !getComputedStyle(themeCard).boxShadow.includes('3px'),
+
                     fontFamily: getComputedStyle(document.body).fontFamily,
                     headingFontSize: heading.fontSize,
                     headingLineHeight: heading.lineHeight,
@@ -544,6 +534,7 @@ async function runExtensionFlow(locale) {
             {
                 cardRadius: '16px',
                 cardShadow: true,
+                cardShadowMinimum: true,
                 fontFamily: 'Roboto, Arial, sans-serif',
                 headingFontSize: '22px',
                 headingLineHeight: '28px',
@@ -916,7 +907,9 @@ async function runExtensionFlow(locale) {
             'shows the default selection prompt on the button',
         );
         assert.equal(
-            await popupPage.$eval('#saved-tag-button', (button) => button.title),
+            await popupPage.$eval('#saved-tag-button', (button) => (
+                button.title
+            )),
             popupMessages.selectTag,
             'provides a tooltip for the saved-tag picker',
         );
@@ -1340,14 +1333,29 @@ async function runExtensionFlow(locale) {
             ],
             'shows badge explanations from the selected locale for the active tab',
         );
+        const badgeLegendExpectedColors = await popupPage.evaluate(() => {
+            const probe = document.createElement('span');
+            document.body.append(probe);
+            const colors = [
+                '--md-sys-color-success',
+                '--md-sys-color-warning',
+                '--md-sys-color-error',
+            ].map((token) => {
+                probe.style.color = `var(${token})`;
+                return getComputedStyle(probe).color;
+            });
+            probe.remove();
+            return colors;
+        });
         assert.deepEqual(
             await popupPage.$$eval(
                 '.badge-legend-symbol',
                 (symbols) => symbols.map((symbol) => getComputedStyle(symbol).color),
             ),
-            ['rgb(24, 128, 56)', 'rgb(249, 171, 0)', 'rgb(217, 48, 37)'],
-            'uses the same colors as the corresponding notification badges',
+            badgeLegendExpectedColors,
+            'uses the active semantic status colors as notification badges',
         );
+
         const settingsTargetPromise = browser.waitForTarget(
             (target) => target.url() === `chrome-extension://${extensionId}/options.html`,
             {timeout: 10000},

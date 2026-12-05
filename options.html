@@ -8,20 +8,20 @@
     <style>
         body {
             box-sizing: border-box;
-            font: 16px/24px Roboto, Arial, sans-serif;
-            margin: 0 auto 32px;
-            max-width: 720px;
-            padding: 0 16px 52px;
+            font: inherit;
+            margin: var(--md-sys-spacing-0) auto var(--md-sys-spacing-8);
+            max-width: var(--md-comp-options-max-width);
+            padding: 0 var(--md-sys-spacing-4) var(--md-comp-options-bottom-inset);
         }
 
         .options-app-bar {
             align-items: center;
             background: var(--md-sys-color-surface-container);
             display: flex;
-            gap: 16px;
+            gap: var(--md-sys-spacing-4);
             justify-content: space-between;
-            margin: 0 -16px 16px;
-            padding: 16px;
+            margin: var(--md-sys-spacing-0) calc(-1 * var(--md-sys-spacing-4)) var(--md-sys-spacing-4);
+            padding: var(--md-sys-spacing-4);
         }
 
         .options-app-bar-heading {
@@ -31,94 +31,92 @@
 
         .options-app-bar h1 {
             color: var(--md-sys-color-on-surface);
-            font-size: 22px;
+            font-size: var(--md-sys-typescale-title-large-size);
             font-weight: 400;
-            line-height: 28px;
+            line-height: var(--md-sys-typescale-title-large-line-height);
             margin: 0;
         }
 
         .options-app-bar p {
             color: var(--md-sys-color-on-surface-variant);
-            font-size: 14px;
-            line-height: 20px;
-            margin: 4px 0 0;
+            font-size: var(--md-sys-typescale-label-large-size);
+            line-height: var(--md-comp-radio-size);
+            margin: var(--md-sys-spacing-1) var(--md-sys-spacing-0) var(--md-sys-spacing-0);
         }
 
-        //shared-icon-action-styles\n        .theme-card-header {
-            padding: 20px 16px 12px;
+        .theme-card-header {
+            padding: var(--md-sys-spacing-5) var(--md-sys-spacing-4) var(--md-sys-spacing-3);
         }
 
         .theme-card-content {
             background: var(--md-sys-color-surface-container);
-            padding: 16px;
+            padding: var(--md-sys-spacing-4);
         }
 
         #theme-card h2 {
             color: var(--md-sys-color-on-surface);
-            font-size: 22px;
+            font-size: var(--md-sys-typescale-title-large-size);
             font-weight: 400;
-            line-height: 28px;
+            line-height: var(--md-sys-typescale-title-large-line-height);
             margin: 0;
         }
 
         .theme-card-supporting-text {
             color: var(--md-sys-color-on-surface-variant);
-            font-size: 14px;
-            line-height: 20px;
-            margin: 4px 0 0;
+            font-size: var(--md-sys-typescale-label-large-size);
+            line-height: var(--md-comp-radio-size);
+            margin: var(--md-sys-spacing-1) var(--md-sys-spacing-0) var(--md-sys-spacing-0);
         }
 
         .theme-options {
             display: flex;
             flex-wrap: wrap;
-            gap: 16px 8px;
+            gap: var(--md-sys-spacing-4) var(--md-sys-spacing-2);
             margin-top: 0;
-            width: 100%;
+            width: var(--md-comp-full-size);
         }
 
         .theme-option {
             align-items: center;
             display: flex;
-            flex: 1 1 110px;
-            font-size: 14px;
-            gap: 8px;
-            line-height: 20px;
+            flex: 1 1 var(--md-comp-theme-option-min-width);
+            font-size: var(--md-sys-typescale-label-large-size);
+            gap: var(--md-sys-spacing-2);
+            line-height: var(--md-comp-radio-size);
             min-width: 0;
         }
 
         .theme-option input {
             accent-color: var(--md-sys-color-primary);
             flex: 0 0 auto;
-            height: 20px;
+            height: var(--md-comp-radio-size);
             margin: 0;
             min-height: 0;
             padding: 0;
-            width: 20px;
+            width: var(--md-comp-radio-size);
         }
 
         #theme-card,
         #add-form,
         #saved-tags-card {
             background: var(--md-sys-color-surface-container-low);
-            border-radius: 16px;
-            box-shadow:
-                0 1px 2px color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent),
-                0 1px 3px color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent);
+            border-radius: var(--md-comp-card-radius);
+            box-shadow: var(--md-comp-card-shadow);
             box-sizing: border-box;
-            margin: 16px 0;
+            margin: var(--md-sys-spacing-4) var(--md-sys-spacing-0);
             overflow: hidden;
             padding: 0;
-            width: 100%;
+            width: var(--md-comp-full-size);
         }
 
         .add-card-header {
-            padding: 20px 16px 12px;
+            padding: var(--md-sys-spacing-5) var(--md-sys-spacing-4) var(--md-sys-spacing-3);
         }
 
         .saved-tags-header-row {
             align-items: center;
             display: flex;
-            gap: 8px;
+            gap: var(--md-sys-spacing-2);
         }
 
         .saved-tags-header-heading {
@@ -130,28 +128,28 @@
             align-items: center;
             display: flex;
             flex: 0 0 auto;
-            gap: 4px;
+            gap: var(--md-sys-spacing-1);
         }
 
         .app-bar-action {
             align-items: center;
             background: transparent;
             border: 0;
-            border-radius: 50%;
+            border-radius: var(--md-comp-button-circle-radius);
             color: var(--md-sys-color-on-surface-variant);
             display: inline-flex;
-            flex: 0 0 40px;
-            height: 40px;
+            flex: 0 0 var(--md-comp-app-bar-action-size);
+            height: var(--md-comp-app-bar-action-size);
             justify-content: center;
-            min-height: 40px;
+            min-height: var(--md-comp-app-bar-action-size);
             padding: 0;
-            width: 40px;
+            width: var(--md-comp-app-bar-action-size);
         }
 
         .app-bar-action svg {
             fill: currentColor;
-            height: 24px;
-            width: 24px;
+            height: var(--md-comp-icon-size);
+            width: var(--md-comp-icon-size);
         }
 
         #import-file {
@@ -160,34 +158,34 @@
 
         .add-card-header h2 {
             color: var(--md-sys-color-on-surface);
-            font-size: 22px;
+            font-size: var(--md-sys-typescale-title-large-size);
             font-weight: 400;
-            line-height: 28px;
+            line-height: var(--md-sys-typescale-title-large-line-height);
             margin: 0;
         }
 
         .add-card-header p {
             color: var(--md-sys-color-on-surface-variant);
-            font-size: 14px;
-            line-height: 20px;
-            margin: 4px 0 0;
+            font-size: var(--md-sys-typescale-label-large-size);
+            line-height: var(--md-comp-radio-size);
+            margin: var(--md-sys-spacing-1) var(--md-sys-spacing-0) var(--md-sys-spacing-0);
         }
 
         .add-card-fields,
         .saved-tags-content {
             background: var(--md-sys-color-surface-container);
-            padding: 16px;
+            padding: var(--md-sys-spacing-4);
         }
 
         .add-card-fields {
             display: grid;
-            gap: 16px;
+            gap: var(--md-sys-spacing-4);
         }
 
         #tag-list {
             background: var(--md-sys-color-surface-container-low);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: 16px;
+            border: var(--md-comp-border-width) solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-comp-card-radius);
             list-style: none;
             margin: 0;
             overflow: hidden;
@@ -198,37 +196,37 @@
             align-items: center;
             background: var(--md-sys-color-surface-container-low);
             display: grid;
-            gap: 0 12px;
-            grid-template-columns: minmax(0, 1fr) 56px;
+            gap: var(--md-sys-spacing-0) var(--md-sys-spacing-3);
+            grid-template-columns: minmax(0, 1fr) var(--md-comp-grid-action-column);
             margin: 0;
-            padding: 16px;
+            padding: var(--md-sys-spacing-4);
         }
 
         #tag-list li[data-original-tag]:first-child {
-            border-radius: 16px 16px 0 0;
+            border-radius: var(--md-comp-card-radius) var(--md-comp-card-radius) var(--md-sys-spacing-0) var(--md-sys-spacing-0);
         }
 
         #tag-list li[data-original-tag]:last-child {
-            border-radius: 0 0 16px 16px;
+            border-radius: var(--md-sys-spacing-0) var(--md-sys-spacing-0) var(--md-comp-card-radius) var(--md-comp-card-radius);
         }
 
         #tag-list li[data-original-tag]:first-child:last-child {
-            border-radius: 16px;
+            border-radius: var(--md-comp-card-radius);
         }
 
         #tag-list .empty-tag-list {
             color: var(--md-sys-color-on-surface-variant);
             margin: 0;
-            padding: 16px;
+            padding: var(--md-sys-spacing-4);
         }
 
         #tag-list .m3-divider {
             background: var(--md-sys-color-outline-variant);
             border: 0;
-            height: 2px;
+            height: var(--md-comp-divider-height-strong);
             grid-column: 1 / -1;
-            margin: 16px -16px -16px;
-            width: calc(100% + 32px);
+            margin: var(--md-sys-spacing-4) calc(-1 * var(--md-sys-spacing-4)) calc(-1 * var(--md-sys-spacing-4));
+            width: calc(var(--md-comp-full-size) + var(--md-sys-spacing-8));
         }
 
         .saved-tag-content {
@@ -237,22 +235,22 @@
 
         .tag-key-display {
             color: var(--md-sys-color-on-surface);
-            font-size: 16px;
+            font-size: var(--md-sys-typescale-body-large-size);
             font-weight: 500;
-            line-height: 24px;
+            line-height: var(--md-comp-icon-size);
             margin: 0;
             overflow-wrap: anywhere;
         }
 
         .saved-tag-heading {
-            margin-bottom: 12px;
+            margin-bottom: var(--md-sys-spacing-3);
         }
 
         .saved-tag-supporting-text {
             color: var(--md-sys-color-on-surface-variant);
-            font-size: 14px;
-            line-height: 20px;
-            margin: 4px 0 0;
+            font-size: var(--md-sys-typescale-label-large-size);
+            line-height: var(--md-comp-radio-size);
+            margin: var(--md-sys-spacing-1) var(--md-sys-spacing-0) var(--md-sys-spacing-0);
             overflow-wrap: anywhere;
         }
 
@@ -264,10 +262,10 @@
         .text-field input {
             background: transparent;
             box-sizing: border-box;
-            height: 56px;
+            height: var(--md-comp-text-field-height);
             min-width: 0;
-            padding: 20px 12px 8px;
-            width: 100%;
+            padding: var(--md-sys-spacing-5) var(--md-sys-spacing-3) var(--md-sys-spacing-2);
+            width: var(--md-comp-full-size);
         }
 
         .text-field-label {
@@ -275,29 +273,29 @@
             color: var(--md-sys-color-on-surface-variant);
             cursor: text;
             display: block;
-            left: 12px;
-            padding: 0 4px;
+            left: var(--md-comp-text-field-label-left);
+            padding: var(--md-sys-spacing-0) var(--md-sys-spacing-1);
             pointer-events: none;
             position: absolute;
-            top: 17px;
+            top: var(--md-comp-text-field-label-top);
             transition:
-                color 150ms ease,
-                font-size 150ms ease,
-                left 150ms ease,
-                top 150ms ease;
+                color var(--md-sys-motion-duration-150) cubic-bezier(var(--md-sys-motion-easing-standard-x0), var(--md-sys-motion-easing-standard-y0), var(--md-sys-motion-easing-standard-x1), var(--md-sys-motion-easing-standard-y1)),
+                font-size var(--md-sys-motion-duration-150) cubic-bezier(var(--md-sys-motion-easing-standard-x0), var(--md-sys-motion-easing-standard-y0), var(--md-sys-motion-easing-standard-x1), var(--md-sys-motion-easing-standard-y1)),
+                left var(--md-sys-motion-duration-150) cubic-bezier(var(--md-sys-motion-easing-standard-x0), var(--md-sys-motion-easing-standard-y0), var(--md-sys-motion-easing-standard-x1), var(--md-sys-motion-easing-standard-y1)),
+                top var(--md-sys-motion-duration-150) cubic-bezier(var(--md-sys-motion-easing-standard-x0), var(--md-sys-motion-easing-standard-y0), var(--md-sys-motion-easing-standard-x1), var(--md-sys-motion-easing-standard-y1));
         }
 
         .text-field input:focus {
             border-color: var(--md-sys-color-primary);
-            border-width: 2px;
+            border-width: var(--md-comp-focus-outline-width);
             outline: none;
         }
 
         .text-field input:focus + .text-field-label,
         .text-field input:not(:placeholder-shown) + .text-field-label {
-            font-size: 12px;
-            left: 8px;
-            top: -8px;
+            font-size: var(--md-sys-typescale-label-medium-size);
+            left: var(--md-sys-spacing-2);
+            top: calc(-1 * var(--md-sys-spacing-2));
         }
 
         .text-field input:focus + .text-field-label {
@@ -314,8 +312,8 @@
 
         #add-error,
         #new-tag-preview {
-            font-size: 12px;
-            line-height: 16px;
+            font-size: var(--md-sys-typescale-label-medium-size);
+            line-height: var(--md-sys-typescale-label-medium-line-height);
         }
 
         #add-error {
@@ -334,23 +332,23 @@
         .add-card-footer {
             display: flex;
             justify-content: flex-end;
-            padding: 8px 16px 16px;
+            padding: var(--md-sys-spacing-2) var(--md-sys-spacing-4) var(--md-sys-spacing-4);
         }
 
         button {
-            padding: 8px 24px;
+            padding: var(--md-sys-spacing-2) var(--md-sys-spacing-6);
         }
 
         .tag-fields {
             background: var(--md-sys-color-surface-container);
             display: grid;
-            gap: 16px;
-            margin: 0 -16px -16px;
-            padding: 16px 0 16px 16px;
+            gap: var(--md-sys-spacing-4);
+            margin: var(--md-sys-spacing-0) calc(-1 * var(--md-sys-spacing-4)) calc(-1 * var(--md-sys-spacing-4));
+            padding: var(--md-sys-spacing-4) var(--md-sys-spacing-0) var(--md-sys-spacing-4) var(--md-sys-spacing-4);
         }
 
         .tag-fields .text-field {
-            margin-right: 16px;
+            margin-right: var(--md-sys-spacing-4);
             min-width: 0;
         }
 
@@ -358,16 +356,16 @@
             align-items: center;
             background: transparent;
             border: 0;
-            border-radius: 50%;
+            border-radius: var(--md-comp-button-circle-radius);
             color: var(--md-sys-color-error);
             display: inline-flex;
             grid-column: 2;
             grid-row: 1;
-            height: 40px;
+            height: var(--md-comp-app-bar-action-size);
             justify-content: center;
-            margin-left: 16px;
-            padding: 8px;
-            width: 40px;
+            margin-left: var(--md-sys-spacing-4);
+            padding: var(--md-sys-spacing-2);
+            width: var(--md-comp-app-bar-action-size);
         }
 
         .saved-tag-content {
@@ -378,16 +376,16 @@
 
         .delete-tag-button svg {
             fill: currentColor;
-            height: 20px;
-            width: 20px;
+            height: var(--md-comp-radio-size);
+            width: var(--md-comp-radio-size);
         }
 
         .tag-url-error {
             color: var(--md-sys-color-error);
             display: block;
-            font-size: 12px;
-            line-height: 16px;
-            padding: 4px 12px 0;
+            font-size: var(--md-sys-typescale-label-medium-size);
+            line-height: var(--md-sys-typescale-label-medium-line-height);
+            padding: var(--md-sys-spacing-1) var(--md-sys-spacing-3) var(--md-sys-spacing-0);
         }
 
         .tag-url-error:empty {
@@ -396,21 +394,21 @@
 
         label {
             display: grid;
-            gap: 4px;
+            gap: var(--md-sys-spacing-1);
         }
 
         input {
             min-width: 0;
-            padding: 8px;
+            padding: var(--md-sys-spacing-2);
         }
 
         .toolbar {
             display: flex;
             flex-wrap: wrap;
             justify-content: flex-end;
-            gap: 8px;
+            gap: var(--md-sys-spacing-2);
             margin: 0;
-            padding: 8px 16px 16px;
+            padding: var(--md-sys-spacing-2) var(--md-sys-spacing-4) var(--md-sys-spacing-4);
         }
 
         .toolbar .button-secondary {
@@ -427,9 +425,9 @@
 
         #status {
             color: var(--md-sys-color-on-surface-variant);
-            font-size: 14px;
-            line-height: 20px;
-            margin: 4px 0 0;
+            font-size: var(--md-sys-typescale-label-large-size);
+            line-height: var(--md-comp-radio-size);
+            margin: var(--md-sys-spacing-1) var(--md-sys-spacing-0) var(--md-sys-spacing-0);
             min-height: 0;
         }
 
@@ -440,14 +438,22 @@
         #extension-footer {
             border: 0;
             display: block;
-            height: 64px;
-            left: 50%;
-            max-width: 720px;
+            height: var(--md-comp-footer-height);
+            left: var(--md-comp-center-offset);
+            max-width: var(--md-comp-options-max-width);
             position: fixed;
             bottom: 0;
             transform: translateX(-50%);
             z-index: 1;
-            width: 100%;
+            width: var(--md-comp-full-size);
+        }
+
+        #add-button,
+        #save-tags-button,
+        #delete-all-button {
+            border-radius: var(--md-comp-button-full-radius);
+            min-height: var(--md-comp-button-medium-height);
+            padding: 0 var(--md-sys-spacing-6);
         }
     </style>
 </head>

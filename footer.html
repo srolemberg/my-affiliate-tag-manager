@@ -8,8 +8,8 @@
         html, body {
             background: var(--md-sys-color-surface-container);
             color: var(--md-sys-color-on-surface-variant);
-            font: 14px/20px Roboto, Arial, sans-serif;
-            height: 100%;
+            font: inherit;
+            height: var(--md-comp-full-size);
             margin: 0;
         }
 
@@ -17,15 +17,15 @@
             align-items: center;
             box-sizing: border-box;
             display: flex;
-            height: 100%;
+            height: var(--md-comp-full-size);
             justify-content: center;
-            padding: 0 16px;
+            padding: 0 var(--md-sys-spacing-4);
             position: relative;
             text-align: center;
         }
 
         #footer-label {
-            left: 50%;
+            left: var(--md-comp-center-offset);
             position: absolute;
             transform: translateX(-50%);
         }
@@ -34,34 +34,34 @@
             align-items: center;
             background: transparent;
             border: 0;
-            border-radius: 50%;
+            border-radius: var(--md-comp-button-circle-radius);
             color: var(--md-sys-color-on-surface-variant);
             display: inline-flex;
-            height: 40px;
+            height: var(--md-comp-app-bar-action-size);
             isolation: isolate;
             justify-content: center;
             overflow: hidden;
             padding: 0;
             position: absolute;
-            right: 16px;
+            right: var(--md-sys-spacing-4);
             text-decoration: none;
-            top: 50%;
+            top: var(--md-comp-center-offset);
             transform: translateY(-50%);
-            transition: color 150ms ease;
-            width: 40px;
+            transition: color var(--md-sys-motion-duration-150) cubic-bezier(var(--md-sys-motion-easing-standard-x0), var(--md-sys-motion-easing-standard-y0), var(--md-sys-motion-easing-standard-x1), var(--md-sys-motion-easing-standard-y1));
+            width: var(--md-comp-app-bar-action-size);
             -webkit-tap-highlight-color: transparent;
         }
 
         .footer-report-link svg {
             fill: currentColor;
-            height: 24px;
-            width: 24px;
+            height: var(--md-comp-icon-size);
+            width: var(--md-comp-icon-size);
         }
 
         @media (prefers-reduced-motion: reduce) {
             .footer-report-link,
             .footer-report-link::before {
-                transition-duration: 0.01ms;
+                transition-duration: var(--md-comp-reduced-motion-duration);
             }
         }
     </style>
