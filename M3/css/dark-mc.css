@@ -1,6 +1,6 @@
 .dark-medium-contrast {
   --md-sys-color-primary: rgb(255 205 244);
-  --md-sys-color-surface-tint: rgb(241 179 230);
+  --md-sys-color-on-surface-tint: rgb(241 179 230);
   --md-sys-color-on-primary: rgb(63 20 61);
   --md-sys-color-primary-container: rgb(183 126 174);
   --md-sys-color-on-primary-container: rgb(0 0 0);
@@ -27,8 +27,9 @@
   --md-sys-color-shadow: rgb(0 0 0);
   --md-sys-color-scrim: rgb(0 0 0);
   --md-sys-color-inverse-surface: rgb(236 223 229);
-  --md-sys-color-inverse-on-surface: rgb(47 40 45);
+  --md-sys-color-on-inverse-surface: rgb(47 40 45);
   --md-sys-color-inverse-primary: rgb(103 55 98);
+  --md-sys-color-on-inverse-primary: rgb(255 255 255);
   --md-sys-color-primary-fixed: rgb(255 215 245);
   --md-sys-color-on-primary-fixed: rgb(38 0 38);
   --md-sys-color-primary-fixed-dim: rgb(241 179 230);

@@ -44,51 +44,7 @@
             margin: 4px 0 0;
         }
 
-        .app-bar-action-link {
-            isolation: isolate;
-            overflow: hidden;
-            position: relative;
-            text-decoration: none;
-            -webkit-tap-highlight-color: transparent;
-            transition:
-                background-color 150ms ease,
-                box-shadow 150ms ease,
-                color 150ms ease;
-        }
-
-        .app-bar-action-link::before {
-            background: currentColor;
-            border-radius: inherit;
-            content: "";
-            inset: 0;
-            opacity: 0;
-            pointer-events: none;
-            position: absolute;
-            transition: opacity 150ms ease;
-            z-index: -1;
-        }
-
-        .app-bar-action-link:hover::before {
-            opacity: 0.08;
-        }
-
-        .app-bar-action-link:focus-visible::before,
-        .app-bar-action-link:active::before {
-            opacity: 0.12;
-        }
-
-        .app-bar-action-link:active::before {
-            transition-duration: 0ms;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .app-bar-action-link,
-            .app-bar-action-link::before {
-                transition-duration: 0.01ms;
-            }
-        }
-
-        .theme-card-header {
+        //shared-icon-action-styles\n        .theme-card-header {
             padding: 20px 16px 12px;
         }
 
@@ -419,10 +375,6 @@
             grid-row: 1;
         }
 
-        .delete-tag-button:hover {
-            background: var(--md-sys-color-error-container);
-            color: var(--md-sys-color-on-error-container);
-        }
 
         .delete-tag-button svg {
             fill: currentColor;
@@ -499,11 +451,11 @@
         }
     </style>
 </head>
-<body>
+<body class="body-medium">
 <header class="options-app-bar">
     <div class="options-app-bar-heading">
-        <h1 data-i18n="appName">Minhas Tags de Afiliado</h1>
-        <p data-i18n="optionsScreenSupportingText">Configurações</p>
+        <h1 class="title-large" data-i18n="appName">Minhas Tags de Afiliado</h1>
+        <p class="body-medium" data-i18n="optionsScreenSupportingText">Configurações</p>
     </div>
     <a id="project-link" class="app-bar-action app-bar-action-link" href="https://github.com/srolemberg/my-affiliate-tag-manager" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="projectLinkTooltip" data-i18n-title="projectLinkTooltip" title="Conheça o projeto">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.111.82-.261.82-.577 0-.285-.011-1.04-.016-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.874.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.628-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z"/></svg>
@@ -514,30 +466,30 @@
 </header>
 <section id="theme-card" role="radiogroup" aria-labelledby="theme-card-heading">
     <header class="theme-card-header">
-        <h2 id="theme-card-heading" data-i18n="themePreferenceHeading">Tema da aplicação</h2>
-        <p class="theme-card-supporting-text" data-i18n="themePreferenceIntro">Escolha o tema usado nas páginas da extensão.</p>
+        <h2 id="theme-card-heading" class="title-large" data-i18n="themePreferenceHeading">Tema da aplicação</h2>
+        <p class="theme-card-supporting-text body-medium" data-i18n="themePreferenceIntro">Escolha o tema usado nas páginas da extensão.</p>
     </header>
     <div class="theme-card-content">
         <div class="theme-options">
             <label class="theme-option" for="theme-system" data-i18n-title="themeSystemTooltip" title="Tema da aplicação: Sistema">
                 <input id="theme-system" name="theme-preference" type="radio" value="system" checked data-i18n-title="themeSystemTooltip" title="Tema da aplicação: Sistema">
-                <span data-i18n="themeSystem">Sistema</span>
+                <span class="body-medium" data-i18n="themeSystem">Sistema</span>
             </label>
             <label class="theme-option" for="theme-light" data-i18n-title="themeLightTooltip" title="Tema da aplicação: Claro">
                 <input id="theme-light" name="theme-preference" type="radio" value="light" data-i18n-title="themeLightTooltip" title="Tema da aplicação: Claro">
-                <span data-i18n="themeLight">Claro</span>
+                <span class="body-medium" data-i18n="themeLight">Claro</span>
             </label>
             <label class="theme-option" for="theme-dark" data-i18n-title="themeDarkTooltip" title="Tema da aplicação: Escuro">
                 <input id="theme-dark" name="theme-preference" type="radio" value="dark" data-i18n-title="themeDarkTooltip" title="Tema da aplicação: Escuro">
-                <span data-i18n="themeDark">Escuro</span>
+                <span class="body-medium" data-i18n="themeDark">Escuro</span>
             </label>
         </div>
     </div>
 </section>
 <form id="add-form" class="add-card">
     <header class="add-card-header">
-        <h2 data-i18n="manualAddHeading">Adicionar tag</h2>
-        <p data-i18n="optionsIntro">Adicione uma tag manualmente informando a URL original da Amazon; a chave será extraída automaticamente.</p>
+        <h2 class="title-large" data-i18n="manualAddHeading">Adicionar tag</h2>
+        <p class="body-medium" data-i18n="optionsIntro">Adicione uma tag manualmente informando a URL original da Amazon; a chave será extraída automaticamente.</p>
     </header>
     <div class="add-card-fields">
         <div class="text-field">
@@ -552,7 +504,7 @@
         <output id="new-tag-preview" aria-live="polite"></output>
     </div>
     <footer class="add-card-footer">
-        <button id="add-button" type="submit" disabled data-i18n="addButton" data-i18n-title="addButton" title="Adicionar">Adicionar</button>
+        <button id="add-button" class="primary label-large" type="submit" disabled data-i18n="addButton" data-i18n-title="addButton" title="Adicionar">Adicionar</button>
     </footer>
 </form>
 
@@ -560,8 +512,8 @@
     <header class="add-card-header saved-tags-header">
         <div class="saved-tags-header-row">
             <div class="saved-tags-header-heading">
-                <h2 id="saved-tags-heading" data-i18n="savedTagsHeading">Tags salvas</h2>
-                <p id="status" role="status" aria-live="polite"></p>
+                <h2 id="saved-tags-heading" class="title-large" data-i18n="savedTagsHeading">Tags salvas</h2>
+                <p id="status" class="body-medium" role="status" aria-live="polite"></p>
             </div>
             <div class="saved-tags-header-actions">
         <button id="import-button" class="app-bar-action" type="button" data-i18n-aria-label="importJsonLabel" data-i18n-title="importJsonLabel" title="Importar arquivo JSON (mesclar com a lista atual)">
@@ -578,8 +530,8 @@
         <ul id="tag-list"></ul>
     </div>
     <footer class="toolbar">
-        <button id="save-tags-button" class="button-primary" type="button" disabled data-i18n="saveChangesButton" data-i18n-title="saveChangesButton" title="Salvar alterações">Salvar alterações</button>
-        <button id="delete-all-button" class="button-tertiary" type="button" disabled data-i18n="deleteAllButton" data-i18n-title="deleteAllButton" title="Excluir todas">Excluir todas</button>
+        <button id="save-tags-button" class="button-primary primary label-large" type="button" disabled data-i18n="saveChangesButton" data-i18n-title="saveChangesButton" title="Salvar alterações">Salvar alterações</button>
+        <button id="delete-all-button" class="button-tertiary label-large" type="button" disabled data-i18n="deleteAllButton" data-i18n-title="deleteAllButton" title="Excluir todas">Excluir todas</button>
     </footer>
 </section>
 

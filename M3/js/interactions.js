@@ -30,9 +30,11 @@
         if (!event.isPrimary || event.button !== 0) {
             return;
         }
-        const button = event.target.closest('button');
-        if (button) {
-            addRipple(button, event.clientX, event.clientY);
+        const action = event.target.closest(
+            'button, .app-bar-action-link, .footer-report-link',
+        );
+        if (action && !action.matches(':disabled')) {
+            addRipple(action, event.clientX, event.clientY);
         }
     });
 
@@ -40,10 +42,12 @@
         if (event.detail !== 0) {
             return;
         }
-        const button = event.target.closest('button');
-        if (button) {
-            const bounds = button.getBoundingClientRect();
-            addRipple(button, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+        const action = event.target.closest(
+            'button, .app-bar-action-link, .footer-report-link',
+        );
+        if (action && !action.matches(':disabled')) {
+            const bounds = action.getBoundingClientRect();
+            addRipple(action, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
         }
     });
 })();

@@ -1,6 +1,6 @@
 .light-high-contrast {
   --md-sys-color-primary: rgb(71 27 68);
-  --md-sys-color-surface-tint: rgb(128 77 122);
+  --md-sys-color-on-surface-tint: rgb(128 77 122);
   --md-sys-color-on-primary: rgb(255 255 255);
   --md-sys-color-primary-container: rgb(104 56 99);
   --md-sys-color-on-primary-container: rgb(255 255 255);
@@ -27,8 +27,9 @@
   --md-sys-color-shadow: rgb(0 0 0);
   --md-sys-color-scrim: rgb(0 0 0);
   --md-sys-color-inverse-surface: rgb(53 46 51);
-  --md-sys-color-inverse-on-surface: rgb(255 255 255);
+  --md-sys-color-on-inverse-surface: rgb(255 255 255);
   --md-sys-color-inverse-primary: rgb(241 179 230);
+  --md-sys-color-on-inverse-primary: rgb(0 0 0);
   --md-sys-color-primary-fixed: rgb(104 56 99);
   --md-sys-color-on-primary-fixed: rgb(255 255 255);
   --md-sys-color-primary-fixed-dim: rgb(79 33 75);
