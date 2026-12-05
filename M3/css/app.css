@@ -11,6 +11,8 @@
     --md-ref-palette-white: rgb(255 255 255);
     --md-ref-typeface-plain: Roboto, Arial, sans-serif;
     --md-ref-typeface-brand: Roboto, Arial, sans-serif;
+    --md-sys-color-success: rgb(24 128 56);
+    --md-sys-color-warning: rgb(249 171 0);
 }
 
 html {
@@ -53,11 +55,11 @@ input {
 button {
     background-color: var(--md-sys-color-primary);
     border-color: var(--md-sys-color-primary);
-    border-radius: 20px;
+    border-radius: var(--md-sys-shape-corner-medium-default-size);
     color: var(--md-sys-color-on-primary);
     cursor: pointer;
     isolation: isolate;
-    min-height: 40px;
+    min-height: var(--md-comp-button-small-height);
     overflow: hidden;
     position: relative;
     -webkit-tap-highlight-color: transparent;
@@ -109,7 +111,7 @@ button:focus-visible::before {
 
 button:active::before {
     opacity: var(--md-sys-state-pressed-state-layer-opacity);
-    transition-duration: 0ms;
+    transition-duration: var(--md-comp-active-transition-duration);
 }
 
 button > .md-ripple {
@@ -155,7 +157,7 @@ button:disabled::before {
 
 input,
 select {
-    min-height: 40px;
+    min-height: var(--md-comp-button-small-height);
 }
 
 a {
@@ -163,8 +165,8 @@ a {
 }
 
 :focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
-    outline-offset: 2px;
+    outline: var(--md-comp-focus-outline-width) solid var(--md-sys-color-primary);
+    outline-offset: var(--md-sys-spacing-0);
 }
 
 ::selection {
@@ -185,7 +187,7 @@ a {
     .delete-tag-button::before,
     #open-settings-button,
     #open-settings-button::before {
-        transition-duration: 0.01ms;
+        transition-duration: var(--md-comp-reduced-motion-duration);
     }
 
     button > .md-ripple,
@@ -194,7 +196,7 @@ a {
     .footer-report-link > .md-ripple,
     .delete-tag-button > .md-ripple,
     #open-settings-button > .md-ripple {
-        animation-duration: 0.01ms;
+        animation-duration: var(--md-comp-reduced-motion-duration);
     }
 }
 
@@ -257,11 +259,11 @@ button,
 .delete-tag-button:active::before,
 #open-settings-button:active::before {
     opacity: var(--md-sys-state-pressed-state-layer-opacity);
-    transition-duration: 0ms;
+    transition-duration: var(--md-comp-active-transition-duration);
 }
 
 .app-bar-action > .md-ripple,
-.app-bar-action-link > .md-ripple,
+.app-bar-action_link > .md-ripple,
 .footer-report-link > .md-ripple,
 .delete-tag-button > .md-ripple,
 #open-settings-button > .md-ripple {
@@ -272,7 +274,7 @@ button,
         var(--md-sys-motion-easing-emphasized-y1)
     ) forwards;
     background: currentColor;
-    border-radius: 50%;
+    border-radius: var(--md-comp-button-circle-radius);
     opacity: 0;
     pointer-events: none;
     position: absolute;

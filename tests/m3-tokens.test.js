@@ -93,4 +93,19 @@ describe('Material 3 token stylesheet consistency', () => {
             assert.equal(themeDefined.has('--md-sys-color-surface-tint'), false, themeFile);
         }
     });
+
+    test('should avoid arbitrary visual values in active screen styles', () => {
+        const htmlFiles = ['popup.html', 'options.html', 'footer.html'];
+        const literalVisualValue = /(?:#[0-9a-f]{3,8}|\brgb\(|(?:^|[^\w-])\d+(?:\.\d+)?(?:px|ms))/i;
+
+        for (const fileName of htmlFiles) {
+            const html = fs.readFileSync(path.join(root, fileName), 'utf8');
+            for (const styleMatch of html.matchAll(/<style>([\s\S]*?)<\/style>/gi)) {
+                const violations = [...styleMatch[1].matchAll(/^[ \t]*[a-z-]+:\s*([^;]+);/gim)]
+                    .map((match) => match[1].trim())
+                    .filter((value) => literalVisualValue.test(value));
+                assert.deepEqual(violations, [], `${fileName} must not use arbitrary visual values`);
+            }
+        }
+    });
 });

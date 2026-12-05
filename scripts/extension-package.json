@@ -24,6 +24,8 @@
     "M3/tokens/css/shape.css",
     "M3/tokens/css/state.css",
     "M3/tokens/css/typography.css",
+    "M3/tokens/css/spacing.css",
+    "M3/tokens/css/components.css",
     "M3/js/theme.js",
     "M3/js/interactions.js",
     "tag-16.png",
