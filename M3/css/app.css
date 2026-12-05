@@ -1,9 +1,17 @@
+@import url("../tokens/css/baseline.css");
 @import url("light.css");
 @import url("light-mc.css");
 @import url("light-hc.css");
 @import url("dark.css");
 @import url("dark-mc.css");
 @import url("dark-hc.css");
+
+:root {
+    --md-ref-palette-black: rgb(0 0 0);
+    --md-ref-palette-white: rgb(255 255 255);
+    --md-ref-typeface-plain: Roboto, Arial, sans-serif;
+    --md-ref-typeface-brand: Roboto, Arial, sans-serif;
+}
 
 html {
     background-color: var(--md-sys-color-background);
@@ -31,7 +39,7 @@ button,
 input,
 select {
     border: 1px solid var(--md-sys-color-outline);
-    border-radius: 4px;
+    border-radius: var(--md-sys-shape-corner-extra-small-default-size);
     color: var(--md-sys-color-on-surface);
     font: inherit;
 }
@@ -54,9 +62,24 @@ button {
     position: relative;
     -webkit-tap-highlight-color: transparent;
     transition:
-        background-color 150ms ease,
-        box-shadow 150ms ease,
-        color 150ms ease;
+        background-color var(--md-sys-motion-duration-150) cubic-bezier(
+            var(--md-sys-motion-easing-standard-x0),
+            var(--md-sys-motion-easing-standard-y0),
+            var(--md-sys-motion-easing-standard-x1),
+            var(--md-sys-motion-easing-standard-y1)
+        ),
+        box-shadow var(--md-sys-motion-duration-150) cubic-bezier(
+            var(--md-sys-motion-easing-standard-x0),
+            var(--md-sys-motion-easing-standard-y0),
+            var(--md-sys-motion-easing-standard-x1),
+            var(--md-sys-motion-easing-standard-y1)
+        ),
+        color var(--md-sys-motion-duration-150) cubic-bezier(
+            var(--md-sys-motion-easing-standard-x0),
+            var(--md-sys-motion-easing-standard-y0),
+            var(--md-sys-motion-easing-standard-x1),
+            var(--md-sys-motion-easing-standard-y1)
+        );
 }
 
 button::before {
@@ -67,25 +90,35 @@ button::before {
     opacity: 0;
     pointer-events: none;
     position: absolute;
-    transition: opacity 150ms ease;
+    transition: opacity var(--md-sys-motion-duration-150) cubic-bezier(
+        var(--md-sys-motion-easing-standard-x0),
+        var(--md-sys-motion-easing-standard-y0),
+        var(--md-sys-motion-easing-standard-x1),
+        var(--md-sys-motion-easing-standard-y1)
+    );
     z-index: -1;
 }
 
 button:hover::before {
-    opacity: 0.08;
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
 }
 
 button:focus-visible::before {
-    opacity: 0.12;
+    opacity: var(--md-sys-state-focus-state-layer-opacity);
 }
 
 button:active::before {
-    opacity: 0.12;
+    opacity: var(--md-sys-state-pressed-state-layer-opacity);
     transition-duration: 0ms;
 }
 
 button > .md-ripple {
-    animation: md-ripple-expand 500ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    animation: md-ripple-expand var(--md-sys-motion-duration-500) cubic-bezier(
+        var(--md-sys-motion-easing-emphasized-x0),
+        var(--md-sys-motion-easing-emphasized-y0),
+        var(--md-sys-motion-easing-emphasized-x1),
+        var(--md-sys-motion-easing-emphasized-y1)
+    ) forwards;
     background: currentColor;
     border-radius: 50%;
     opacity: 0;
@@ -102,7 +135,7 @@ button > .md-ripple {
     }
 
     60% {
-        opacity: 0.12;
+        opacity: var(--md-sys-state-pressed-state-layer-opacity);
     }
 
     100% {
@@ -141,15 +174,108 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
     button,
-    button::before {
+    button::before,
+    .app-bar-action,
+    .app-bar-action::before,
+    .app-bar-action-link,
+    .app-bar-action-link::before,
+    .footer-report-link,
+    .footer-report-link::before,
+    .delete-tag-button,
+    .delete-tag-button::before,
+    #open-settings-button,
+    #open-settings-button::before {
         transition-duration: 0.01ms;
     }
 
-    button > .md-ripple {
+    button > .md-ripple,
+    .app-bar-action > .md-ripple,
+    .app-bar-action-link > .md-ripple,
+    .footer-report-link > .md-ripple,
+    .delete-tag-button > .md-ripple,
+    #open-settings-button > .md-ripple {
         animation-duration: 0.01ms;
     }
 }
 
 #extension-footer {
     background-color: var(--md-sys-color-surface-container);
+}
+
+button,
+.app-bar-action,
+.app-bar-action-link,
+.footer-report-link,
+.delete-tag-button,
+#open-settings-button {
+    isolation: isolate;
+    overflow: hidden;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app-bar-action::before,
+.app-bar-action-link::before,
+.footer-report-link::before,
+.delete-tag-button::before,
+#open-settings-button::before {
+    background: currentColor;
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity var(--md-sys-motion-duration-150) cubic-bezier(
+        var(--md-sys-motion-easing-standard-x0),
+        var(--md-sys-motion-easing-standard-y0),
+        var(--md-sys-motion-easing-standard-x1),
+        var(--md-sys-motion-easing-standard-y1)
+    );
+    z-index: -1;
+}
+
+.app-bar-action:hover::before,
+.app-bar-action-link:hover::before,
+.footer-report-link:hover::before,
+.delete-tag-button:hover::before,
+#open-settings-button:hover::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+.app-bar-action:focus-visible::before,
+.app-bar-action-link:focus-visible::before,
+.footer-report-link:focus-visible::before,
+.delete-tag-button:focus-visible::before,
+#open-settings-button:focus-visible::before {
+    opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+
+.app-bar-action:active::before,
+.app-bar-action-link:active::before,
+.footer-report-link:active::before,
+.delete-tag-button:active::before,
+#open-settings-button:active::before {
+    opacity: var(--md-sys-state-pressed-state-layer-opacity);
+    transition-duration: 0ms;
+}
+
+.app-bar-action > .md-ripple,
+.app-bar-action-link > .md-ripple,
+.footer-report-link > .md-ripple,
+.delete-tag-button > .md-ripple,
+#open-settings-button > .md-ripple {
+    animation: md-ripple-expand var(--md-sys-motion-duration-500) cubic-bezier(
+        var(--md-sys-motion-easing-emphasized-x0),
+        var(--md-sys-motion-easing-emphasized-y0),
+        var(--md-sys-motion-easing-emphasized-x1),
+        var(--md-sys-motion-easing-emphasized-y1)
+    ) forwards;
+    background: currentColor;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transform: scale(0);
+    z-index: -1;
 }

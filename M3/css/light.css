@@ -1,6 +1,6 @@
 .light {
   --md-sys-color-primary: rgb(128 77 122);
-  --md-sys-color-surface-tint: rgb(128 77 122);
+  --md-sys-color-on-surface-tint: rgb(128 77 122);
   --md-sys-color-on-primary: rgb(255 255 255);
   --md-sys-color-primary-container: rgb(255 215 245);
   --md-sys-color-on-primary-container: rgb(101 54 97);
@@ -27,8 +27,9 @@
   --md-sys-color-shadow: rgb(0 0 0);
   --md-sys-color-scrim: rgb(0 0 0);
   --md-sys-color-inverse-surface: rgb(53 46 51);
-  --md-sys-color-inverse-on-surface: rgb(250 237 244);
+  --md-sys-color-on-inverse-surface: rgb(250 237 244);
   --md-sys-color-inverse-primary: rgb(241 179 230);
+  --md-sys-color-on-inverse-primary: rgb(76 31 73);
   --md-sys-color-primary-fixed: rgb(255 215 245);
   --md-sys-color-on-primary-fixed: rgb(52 8 50);
   --md-sys-color-primary-fixed-dim: rgb(241 179 230);

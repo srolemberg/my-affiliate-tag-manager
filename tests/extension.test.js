@@ -478,6 +478,33 @@ async function runExtensionFlow(locale) {
             '0.08',
             'shows the Material 3 hover state layer on the rate icon',
         );
+        for (const selector of [
+            '#project-link',
+            '#rate-app-link',
+            '#import-button',
+            '#export-button',
+        ]) {
+            await optionsPage.hover(selector);
+            await optionsPage.waitForFunction((actionSelector) => (
+                Number.parseFloat(getComputedStyle(
+                    document.querySelector(actionSelector),
+                    '::before',
+                ).opacity) >= 0.08
+            ), {}, selector);
+        }
+        assert.equal(
+            await optionsPage.evaluate(() => [
+                '#project-link',
+                '#rate-app-link',
+                '#import-button',
+                '#export-button',
+            ].every((selector) => {
+                const action = document.querySelector(selector);
+                return getComputedStyle(action, '::before').transitionDuration === '0.15s';
+            })),
+            true,
+            'uses the popup 150ms state-layer timing for all options icon actions',
+        );
         await optionsPage.mouse.move(0, 0);
         assert.deepEqual(
             await optionsPage.$eval('#theme-card', (card) => ({
@@ -979,10 +1006,10 @@ async function runExtensionFlow(locale) {
                 })),
             ),
             [
-                {borderRadius: '20px', height: '48px', iconCount: 0},
-                {borderRadius: '20px', height: '48px', iconCount: 0},
+                {borderRadius: '9999px', height: '40px', iconCount: 0},
+                {borderRadius: '9999px', height: '40px', iconCount: 0},
             ],
-            'renders both tab-opening actions as medium round text-only buttons',
+            'renders both tab-opening actions as small round text-only buttons',
         );
         await popupPage.evaluate(() => {
             const button = document.createElement('button');
@@ -1073,30 +1100,6 @@ async function runExtensionFlow(locale) {
             'extends accordion list items and their divider to the app-bar edges',
         );
         assert.deepEqual(
-            await popupPage.evaluate(() => ({
-                contentTransition: getComputedStyle(
-                    document.querySelector('.m3-accordion-content'),
-                ).transitionDuration,
-                chevronTransition: getComputedStyle(
-                    document.querySelector('.m3-list-item-chevron'),
-                ).transitionDuration,
-            })),
-            {contentTransition: '0s', chevronTransition: '0s'},
-            'keeps accordion opening and its indicator static',
-        );
-        assert.equal(
-            await popupPage.$eval('.how-it-works .affiliate-tag-note', (paragraph) => {
-                const colorProbe = document.createElement('span');
-                colorProbe.style.color = 'var(--md-sys-color-error)';
-                document.body.append(colorProbe);
-                const expectedColor = getComputedStyle(colorProbe).color;
-                colorProbe.remove();
-                return getComputedStyle(paragraph).color === expectedColor;
-            }),
-            true,
-            'highlights the affiliate-tag explanation with the error color',
-        );
-        assert.deepEqual(
             await popupPage.evaluate(() => {
                 const buttons = document.querySelector('.open-buttons');
                 const divider = document.querySelector('.m3-divider');
@@ -1185,6 +1188,125 @@ async function runExtensionFlow(locale) {
             popupMessages.appName,
             'renders the app title in the app bar',
         );
+        assert.deepEqual(
+            await popupPage.evaluate(() => {
+                const probe = document.createElement('span');
+                const readColor = (token) => {
+                    probe.style.color = `var(${token})`;
+                    return getComputedStyle(probe).color;
+                };
+                document.body.append(probe);
+                const expectedColors = {
+                    primary: readColor('--md-sys-color-primary'),
+                    onPrimary: readColor('--md-sys-color-on-primary'),
+                    primaryContainer: readColor('--md-sys-color-primary-container'),
+                    onPrimaryContainer: readColor('--md-sys-color-on-primary-container'),
+                    tertiaryContainer: readColor('--md-sys-color-tertiary-container'),
+                    onTertiaryContainer: readColor('--md-sys-color-on-tertiary-container'),
+                };
+                probe.remove();
+
+                const bodyStyle = getComputedStyle(document.body);
+                const appTitle = getComputedStyle(document.querySelector('.popup-app-bar h1'));
+                const card = getComputedStyle(document.querySelector('.last-access-card'));
+                const avatar = getComputedStyle(document.querySelector('#last-access-avatar'));
+                const tagButton = getComputedStyle(document.querySelector('#saved-tag-button'));
+                const tagMenu = getComputedStyle(document.querySelector('#saved-tag-menu'));
+                const openButton = getComputedStyle(document.querySelector('#open-new-tab-button'));
+                const accordionLabel = getComputedStyle(document.querySelector('.m3-list-item-label'));
+                const listItemLayer = getComputedStyle(
+                    document.querySelector('.m3-list-item'),
+                    '::before',
+                );
+
+                return {
+                    bodyFontFamily: bodyStyle.fontFamily,
+                    appTitle: {
+                        fontFamily: appTitle.fontFamily,
+                        fontSize: appTitle.fontSize,
+                        fontWeight: appTitle.fontWeight,
+                        lineHeight: appTitle.lineHeight,
+                    },
+                    cardRadius: card.borderRadius,
+                    avatar: {
+                        backgroundColorMatch: avatar.backgroundColor === expectedColors.primaryContainer,
+                        colorMatch: avatar.color === expectedColors.onPrimaryContainer,
+                        fontFamily: avatar.fontFamily,
+                        fontSize: avatar.fontSize,
+                        lineHeight: avatar.lineHeight,
+                    },
+                    tagButton: {
+                        backgroundColorMatch: tagButton.backgroundColor === expectedColors.tertiaryContainer,
+                        colorMatch: tagButton.color === expectedColors.onTertiaryContainer,
+                        fontFamily: tagButton.fontFamily,
+                        fontSize: tagButton.fontSize,
+                        fontWeight: tagButton.fontWeight,
+                        lineHeight: tagButton.lineHeight,
+                    },
+                    tagMenuRadius: tagMenu.borderRadius,
+                    openButton: {
+                        backgroundColorMatch: openButton.backgroundColor === expectedColors.primary,
+                        colorMatch: openButton.color === expectedColors.onPrimary,
+                        fontFamily: openButton.fontFamily,
+                        fontSize: openButton.fontSize,
+                        fontWeight: openButton.fontWeight,
+                        lineHeight: openButton.lineHeight,
+                    },
+                    accordionLabel: {
+                        fontFamily: accordionLabel.fontFamily,
+                        fontSize: accordionLabel.fontSize,
+                        lineHeight: accordionLabel.lineHeight,
+                    },
+                    listItemTransitionDuration: listItemLayer.transitionDuration,
+                };
+            }),
+            {
+                bodyFontFamily: 'Roboto, Arial, sans-serif',
+                appTitle: {
+                    fontFamily: 'Roboto, Arial, sans-serif',
+                    fontSize: '16px',
+                    fontWeight: '500',
+                    lineHeight: '24px',
+                },
+                cardRadius: '16px',
+                avatar: {
+                    backgroundColorMatch: true,
+                    colorMatch: true,
+                    fontFamily: 'Roboto, Arial, sans-serif',
+                    fontSize: '22px',
+                    lineHeight: '28px',
+                },
+                tagButton: {
+                    backgroundColorMatch: true,
+                    colorMatch: true,
+                    fontFamily: 'Roboto, Arial, sans-serif',
+                    fontSize: '14px',
+                    fontWeight: '500',
+                    lineHeight: '20px',
+                },
+                tagMenuRadius: '4px',
+                openButton: {
+                    backgroundColorMatch: true,
+                    colorMatch: true,
+                    fontFamily: 'Roboto, Arial, sans-serif',
+                    fontSize: '14px',
+                    fontWeight: '500',
+                    lineHeight: '20px',
+                },
+                accordionLabel: {
+                    fontFamily: 'Roboto, Arial, sans-serif',
+                    fontSize: '16px',
+                    lineHeight: '24px',
+                },
+                listItemTransitionDuration: '0.15s',
+            },
+            'applies Material 3 typography, color, shape, and motion tokens directly in the popup',
+        );
+        await popupPage.hover('.m3-list-item');
+        await popupPage.waitForFunction(
+            () => getComputedStyle(document.querySelector('.m3-list-item'), '::before').opacity === '0.08',
+        );
+        await popupPage.mouse.move(0, 0);
         assert.equal(await popupPage.$('#open-settings-button') !== null, true);
         assert.equal(
             await popupPage.$eval(

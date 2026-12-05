@@ -112,7 +112,7 @@ async function loadPopup() {
 
         for (const entry of savedTags) {
             const option = document.createElement('button');
-            option.className = 'saved-tag-option';
+            option.className = 'saved-tag-option body-medium';
             option.type = 'button';
             option.dataset.tag = entry.tag;
             option.setAttribute('role', 'option');
