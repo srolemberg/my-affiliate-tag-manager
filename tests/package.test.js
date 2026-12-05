@@ -62,4 +62,9 @@ describe('release package validation', () => {
             );
         }
     });
+
+    test('should include spacing and component token resources in the release allowlist', () => {
+        assert.ok(packageDefinition.files.includes('M3/tokens/css/spacing.css'));
+        assert.ok(packageDefinition.files.includes('M3/tokens/css/components.css'));
+    });
 });
