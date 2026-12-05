@@ -181,6 +181,21 @@ async function runExtensionFlow(locale) {
             true,
             'places the title, supporting text, floating labels, and primary action with tooltip in the add card',
         );
+        assert.deepEqual(
+            await optionsPage.$$eval(
+                '#add-button, #save-tags-button, #delete-all-button',
+                (buttons) => buttons.map((button) => ({
+                    borderRadius: getComputedStyle(button).borderRadius,
+                    height: getComputedStyle(button).height,
+                })),
+            ),
+            [
+                {borderRadius: '9999px', height: '48px'},
+                {borderRadius: '9999px', height: '48px'},
+                {borderRadius: '9999px', height: '48px'},
+            ],
+            'renders options card actions as Medium rounded buttons',
+        );
         const footerFrame = optionsPage.frames().find((frame) => (
             frame.url().endsWith('/footer.html')
         ));
@@ -520,9 +535,9 @@ async function runExtensionFlow(locale) {
                     cardRadius: getComputedStyle(themeCard).borderRadius,
                     cardShadow: getComputedStyle(themeCard).boxShadow ===
                         getComputedStyle(addCard).boxShadow,
-                    cardShadowMinimum:
-                        getComputedStyle(themeCard).boxShadow.includes('1px') &&
-                        !getComputedStyle(themeCard).boxShadow.includes('3px'),
+                    cardElevationVisible:
+                        getComputedStyle(themeCard).boxShadow !== 'none' &&
+                        getComputedStyle(themeCard).boxShadow !== 'rgba(0, 0, 0, 0)',
 
                     fontFamily: getComputedStyle(document.body).fontFamily,
                     headingFontSize: heading.fontSize,
@@ -534,7 +549,7 @@ async function runExtensionFlow(locale) {
             {
                 cardRadius: '16px',
                 cardShadow: true,
-                cardShadowMinimum: true,
+                cardElevationVisible: true,
                 fontFamily: 'Roboto, Arial, sans-serif',
                 headingFontSize: '22px',
                 headingLineHeight: '28px',

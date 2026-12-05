@@ -108,4 +108,35 @@ describe('Material 3 token stylesheet consistency', () => {
             }
         }
     });
+
+    test('should define spacing and component tokens used by popup and options screens', () => {
+        const spacingCss = fs.readFileSync(
+            path.join(root, 'M3', 'tokens', 'css', 'spacing.css'),
+            'utf8',
+        );
+        const componentsCss = fs.readFileSync(
+            path.join(root, 'M3', 'tokens', 'css', 'components.css'),
+            'utf8',
+        );
+
+        for (const token of [
+            '--md-sys-spacing-1',
+            '--md-sys-spacing-2',
+            '--md-sys-spacing-4',
+            '--md-sys-spacing-6',
+        ]) {
+            assert.ok(spacingCss.includes(token), `spacing token ${token}`);
+        }
+
+        for (const token of [
+            '--md-comp-card-shadow',
+            '--md-comp-button-medium-height',
+            '--md-comp-button-full-radius',
+            '--md-comp-status-success',
+            '--md-comp-status-warning',
+            '--md-comp-status-error',
+        ]) {
+            assert.ok(componentsCss.includes(token), `component token ${token}`);
+        }
+    });
 });
