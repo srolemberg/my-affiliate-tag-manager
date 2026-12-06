@@ -4,7 +4,7 @@ A Chrome extension for detecting, storing, and managing URLs with a `tag` parame
 
 <img src="screen001.png" alt="My Affiliate Tags screenshot" width="25%">
 
-[![Build Status](https://app.bitrise.io/app/35cf5bfe-5d59-4501-805e-d2d856004412/status.svg?token=D2m8-phiBGsoiNh2zk2V7Q&branch=main)](https://app.bitrise.io/app/35cf5bfe-5d59-4501-805e-d2d856004412)
+[![Build Status](https://app.bitrise.io/app/ce59d37a-d96f-4990-8ce1-d410afdb28c8/status.svg?token=ha-wGw3EnA3C32JidNUB8g)](https://app.bitrise.io/app/ce59d37a-d96f-4990-8ce1-d410afdb28c8)
 
 <a href="https://chromewebstore.google.com/detail/khffmniafjplifpandmgibpkkfbbbnom?utm_source=item-share-readme"><img src="chrome-available.png" alt="Available on Chrome Web Store" width="25%"></a>
 
